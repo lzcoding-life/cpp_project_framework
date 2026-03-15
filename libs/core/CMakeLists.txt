@@ -1,3 +1,49 @@
+cmake_minimum_required(VERSION 3.21)
+project(core LANGUAGES CXX)
+
+add_library(core
+  src/core.cpp
+)
+
+target_include_directories(core
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+
+find_package(fmt CONFIG QUIET)
+if(TARGET fmt::fmt)
+  target_link_libraries(core PUBLIC fmt::fmt)
+endif()
+
+target_compile_features(core PUBLIC cxx_std_20)
+
+install(TARGETS core EXPORT coreTargets
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION bin
+  INCLUDES DESTINATION include
+)
+
+install(DIRECTORY include/ DESTINATION include)
+
+install(EXPORT coreTargets
+  FILE coreTargets.cmake
+  NAMESPACE core::
+  DESTINATION lib/cmake/core
+)
+
+include(CMakePackageConfigHelpers)
+write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/coreConfigVersion.cmake
+  VERSION ${PROJECT_VERSION}
+  COMPATIBILITY AnyNewerVersion)
+
+configure_package_config_file(${CMAKE_CURRENT_SOURCE_DIR}/cmake/coreConfig.cmake.in
+  ${CMAKE_CURRENT_BINARY_DIR}/coreConfig.cmake
+  INSTALL_DESTINATION lib/cmake/core)
+
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/coreConfig.cmake ${CMAKE_CURRENT_BINARY_DIR}/coreConfigVersion.cmake
+  DESTINATION lib/cmake/core)
 
 # Allow this folder to be configured standalone or as part of the workspace.
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)

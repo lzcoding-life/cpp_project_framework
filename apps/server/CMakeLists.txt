@@ -1,3 +1,12 @@
+cmake_minimum_required(VERSION 3.21)
+project(server LANGUAGES CXX)
+
+add_executable(server main.cpp)
+
+target_include_directories(server PRIVATE ${CMAKE_SOURCE_DIR}/libs/core/include)
+target_link_libraries(server PRIVATE core dl)
+
+install(TARGETS server RUNTIME DESTINATION bin)
 
 # Allow building this app standalone (will pull in libs from workspace if available)
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)

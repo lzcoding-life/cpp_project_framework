@@ -1,0 +1,4 @@
+/* Auto-generated config header template */
+#pragma once
+
+#cmakedefine ENABLE_SANITIZER @ENABLE_SANITIZER@

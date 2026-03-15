@@ -1,0 +1,8 @@
+if(DEFINED ENABLE_SANITIZER AND ENABLE_SANITIZER)
+  message(STATUS "Sanitizers enabled")
+  if(NOT MSVC)
+    set(SANITIZER_FLAGS "-fsanitize=address -fsanitize=undefined")
+    add_compile_options(${SANITIZER_FLAGS})
+    add_link_options(${SANITIZER_FLAGS})
+  endif()
+endif()
