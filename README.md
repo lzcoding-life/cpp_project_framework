@@ -1,12 +1,11 @@
-(The file `/Users/lzcoding/Documents/Code/cpp_env/project_framework/README.md` exists, but is empty)
-# cpp-workspace
+# project_framework
 
 This repository is organized as a CMake workspace with multiple independent subprojects (libraries, apps, tools and tests). Each subproject can be built either from the workspace root or configured and built standalone.
 
 Quick layout:
 
 ```
-cpp-workspace
+project_framework
 │
 ├── CMakeLists.txt
 ├── vcpkg.json
