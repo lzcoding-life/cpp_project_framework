@@ -1,8 +1,7 @@
 {
-  "name": "cpp-workspace",
+  "name": "project_framework",
   "version": "0.1.0",
   "dependencies": [
-    "fmt",
     "spdlog",
     "boost-asio",
     "catch2"

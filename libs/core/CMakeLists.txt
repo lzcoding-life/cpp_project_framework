@@ -22,6 +22,8 @@ target_include_directories(core
 target_compile_features(core PUBLIC cxx_std_20)
 
 find_package(fmt CONFIG QUIET)
+## Prefer C++20 `std::format` when available; only link `fmt` if present on the system.
+find_package(fmt CONFIG QUIET)
 if(TARGET fmt::fmt)
   target_link_libraries(core PUBLIC fmt::fmt)
 endif()

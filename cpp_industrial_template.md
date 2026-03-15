@@ -201,7 +201,7 @@ add_compile_options(
     -Wpedantic
 )
 
-find_package(fmt CONFIG REQUIRED)
+# Prefer C++20 `std::format` where available; fmt is optional
 find_package(spdlog CONFIG REQUIRED)
 
 include_directories(include)
@@ -213,7 +213,7 @@ add_executable(cpp_template
 
 target_link_libraries(cpp_template
     PRIVATE
-    fmt::fmt
+    # fmt omitted by default; prefer `std::format` from C++20
     spdlog::spdlog
 )
 ```
@@ -248,22 +248,23 @@ void run_app()
 ```
 
 ------------------------------------------------------------------------
-
-## src/main.cpp
+#
+# src/app.cpp (C++20 std::format example)
+#
 
 ``` cpp
 #include "app.h"
 
-int main()
+#include <iostream>
+#include <format>
+#include <spdlog/spdlog.h>
+
+void run_app()
 {
-    run_app();
-    return 0;
+    std::cout << std::format("Hello from std::format\n");
+    spdlog::info("spdlog initialized");
 }
 ```
-
-------------------------------------------------------------------------
-
-# 8. Build Script
 
 `scripts/build.sh`
 
