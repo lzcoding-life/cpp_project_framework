@@ -1,9 +1,9 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(
-		cpp_workspace
-		VERSION 0.1
-		LANGUAGES CXX
+	project_framework
+	VERSION 0.1
+	LANGUAGES CXX
 )
 
 set(CMAKE_CXX_STANDARD 20)
@@ -16,6 +16,7 @@ include(project_options)
 include(compiler_warnings)
 include(sanitizer)
 include(dependencies OPTIONAL)
+include(feature_options OPTIONAL)
 
 # Enable clang-tidy if available via environment variable
 if(DEFINED ENV{ENABLE_CLANG_TIDY} AND NOT "$ENV{ENABLE_CLANG_TIDY}" STREQUAL "0")
