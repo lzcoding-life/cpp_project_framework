@@ -124,3 +124,44 @@ Next steps / Optional
 - Add `install()` and `export()` rules to libraries to make them discoverable by `find_package()` when installed.
 - Add a `vcpkg.json` manifest with third-party dependencies (e.g., `fmt`, `spdlog`, `catch2`).
 - Integrate a test framework (Catch2 / GoogleTest) and CI workflow.
+
+Xcode debugging (macOS)
+-----------------------
+
+If you prefer to debug in Xcode while building from the command line, use the provided helper script which generates an Xcode project once and reuses it for subsequent builds:
+
+1. Generate Xcode project and build (Debug):
+
+```bash
+# set VCPKG_ROOT if you use vcpkg
+export VCPKG_ROOT=${VCPKG_ROOT:-$HOME/dev/vcpkg}
+
+bash scripts/xcode_debug.sh --config Debug
+```
+
+2. Open Xcode and debug:
+
+- The script will `open` the generated `.xcodeproj` in `build-xcode/` after building. In Xcode select the appropriate Scheme (e.g., `server`) and the `Debug` configuration, then Run/Debug.
+
+3. Iterative development workflow:
+
+- Make code changes in your editor.
+- Rebuild from the command line (no need to regenerate the Xcode project):
+
+```bash
+bash scripts/xcode_debug.sh
+```
+
+- Xcode will pick up the rebuilt binaries if you launched the project from the same `build-xcode` directory.
+
+4. Force regenerate the Xcode project (when you change CMakeLists or wish to reconfigure):
+
+```bash
+bash scripts/xcode_debug.sh --regen
+```
+
+Notes
+-----
+- Do not delete `build-xcode/` between builds if you want to reuse the Xcode project. Running `scripts/clean.sh` will remove it.
+- On macOS, Xcode debugging will use the binaries produced in the Xcode-generated build directory. Ensure you build the matching configuration (`Debug`/`Release`).
+
